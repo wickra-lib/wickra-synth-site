@@ -4,12 +4,14 @@ title: Wickra Synth — deterministic synthetic market microstructure
 titleTemplate: false
 
 hero:
-  name: "Wickra Synth"
+  name: "Wickra Synth "
   text: "One seed. A whole market."
   tagline: "Deterministic synthetic market microstructure — OHLCV, order book, trades and funding from a single seed. A GenSpec is data, not code — byte-identical across ten languages."
   image:
     src: /wickra-mark.svg
     alt: Wickra Synth
+    width: 320
+    height: 320
   actions:
     - theme: brand
       text: View on GitHub
