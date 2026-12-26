@@ -3,13 +3,7 @@ title: Benchmarks
 description: "Wickra Synth generates synthetic microstructure from a seed; the number that matters is generation throughput — how fast the core turns a GenSpec into candles plus order-book /…"
 ---
 
-# Benchmarks
-
-::: tip Looking for the indicator library's numbers?
-This page is about Wickra Synth. Wickra's own indicator benchmarks — the
-comparison against TA-Lib, talipp, pandas-ta and the other Rust TA crates —
-live at [wickra.org](https://wickra.org/benchmarks).
-:::
+# Wickra Synth benchmarks
 
 Wickra Synth generates synthetic microstructure from a seed; the number that
 matters is **generation throughput** — how fast the core turns a `GenSpec` into
@@ -79,5 +73,3 @@ produce identical bytes every time; only the timing varies.
 ```bash
 cargo bench -p synth-bench
 ```
-
-The numbers above are the ones in the repository's [`BENCHMARKS.md`](https://github.com/wickra-lib/wickra-synth/blob/main/BENCHMARKS.md), measured with the commands it names.

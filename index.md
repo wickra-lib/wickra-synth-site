@@ -35,7 +35,7 @@ features:
     details: "The core emits OHLCV candles plus order-book snapshots, trades and funding samples — realistic synthetic microstructure for tests, training and demos, not just a price line."
   - icon: 🌐
     title: Ten languages, one stream
-    details: "The core is a JSON-over-C-ABI data API (Synth::command_json) in Rust, Python, Node.js, WASM, C, C++, C#, Go, Java and R. A developer in any language draws the same synthetic market."
+    details: "set_spec, then generate for the whole market or generate_stream for its events in order — the same Synth::command_json answers in all ten languages."
   - icon: 🔌
     title: Drops into the ecosystem
     details: "Output mirrors the JSON shapes of the rest of Wickra, so a generated stream feeds any of the 515 indicators of the Wickra core, a backtest, a screen or an RL environment unchanged."
@@ -128,8 +128,8 @@ WASM, plus a C ABI for C, C++, C#, Go, Java and R.
 
 ## Draw it from any language
 
-Construct a `Synth` from the JSON spec, then drive it with
-`command(json) -> json`. Every binding returns the same bytes for the same seed.
+Give a `Synth` its `GenSpec` and ask it to `generate`. The seed is part of the spec, so
+the spec alone is enough to get the same market back later.
 
 <InstallTabs :tabs="snippetTabs" />
 
@@ -140,5 +140,5 @@ mirrors the JSON shapes of [`wickra-core`](https://github.com/wickra-lib/wickra)
 so a synthetic stream drops straight into a backtest, a feature build or a live
 chart — the same numbers, from a reproducible seed.
 
-> Wickra Synth is a software library, not a trading system, and comes with no
-> warranty — use at your own risk.
+> No bar, order or trade Synth emits ever happened on an exchange.
+> The [Wickra disclaimer](https://wickra.org/about#disclaimer) applies.

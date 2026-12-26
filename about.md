@@ -12,8 +12,7 @@ given seed.
   xoshiro256++) lives only in the Rust core, so a given seed yields the identical
   stream on every platform and through every binding — no wall-clock, no OS entropy.
 - **The spec is data.** A serde `GenSpec` — a `seed`, a bar count, a `start_price`,
-  a list of `regimes` and a `microstructure` block. Because it is data, it crosses
-  the C ABI and WASM unchanged.
+  a list of `regimes` and a `microstructure` block.
 - **Full microstructure.** Not just a price line: OHLCV candles plus order-book
   snapshots, trades and funding samples, mirroring the JSON shapes of the rest of
   the ecosystem.
@@ -30,12 +29,13 @@ market runs anywhere and feeds a backtest, a screen or an RL environment unchang
 
 ## Open source
 
-Released under the **MIT OR Apache-2.0** license — permissive, OSI-approved, free
-for any use including commercial. Source, issues and releases on
-[GitHub](https://github.com/wickra-lib/wickra-synth).
+The generator core, its CLI and the golden streams it is pinned to are in
+[wickra-lib/wickra-synth](https://github.com/wickra-lib/wickra-synth). License:
+[MIT](https://github.com/wickra-lib/wickra-synth/blob/main/LICENSE-MIT) or
+[Apache-2.0](https://github.com/wickra-lib/wickra-synth/blob/main/LICENSE-APACHE).
 
 ## Disclaimer
 
-Wickra Synth is a software library, **not** a trading system, and is provided
-**as-is with no warranty**. It generates synthetic data; it does not give financial
-advice and its output is not real market data. Use it at your own risk.
+The output is synthetic, not real market data: a strategy that works on it has been
+tested against a generator, not against a market.
+The [Wickra disclaimer](https://wickra.org/about#disclaimer) applies.
