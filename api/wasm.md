@@ -4,13 +4,12 @@ The WebAssembly build runs the same Rust core in the browser or any WASM runtime
 Construct a `Synth` from a JSON spec and drive it with `command(json) -> json`.
 
 ```bash
-npm install wickra-synth-wasm
+npm install wickra-synth-wasm    # a build for bundlers, ready on import
+# without a bundler, from the repository: wasm-pack build bindings/wasm --target web
 ```
 
 ```javascript
-import init, { Synth } from 'wickra-synth-wasm'
-
-await init() // fetches and instantiates the .wasm module
+import { Synth } from 'wickra-synth-wasm'
 
 const spec = JSON.stringify({
   seed: 42, bars: 20, start_price: 100.0,
