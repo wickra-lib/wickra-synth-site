@@ -48,7 +48,7 @@ features:
 const installTabs = [
   { label: 'Python', lang: 'bash', code: 'pip install wickra-synth' },
   { label: 'Node',   lang: 'bash', code: 'npm install wickra-synth' },
-  { label: 'Rust',   lang: 'bash', code: 'cargo add wickra-synth' },
+  { label: 'Rust',   lang: 'bash', code: 'cargo add wickra-synth-core' },
   { label: 'WASM',   lang: 'bash', code: 'npm install wickra-synth-wasm' },
   { label: 'C',      lang: 'bash', code: '# prebuilt header + library from GitHub releases:\n# github.com/wickra-lib/wickra-synth/releases' },
   { label: 'C#',     lang: 'bash', code: 'dotnet add package Wickra.Synth' },
@@ -112,7 +112,7 @@ microstructure block shapes the book, trades and funding.
   "start_price": 100.0,
   "regimes": [
     { "kind": "trend", "len": 300, "drift": 0.002, "vol": 0.01 },
-    { "kind": "chop",  "len": 200, "drift": 0.0,   "vol": 0.02 }
+    { "kind": "range", "len": 200, "drift": 0.0,   "vol": 0.02 }
   ],
   "microstructure": { "book_depth": 10, "spread_bps": 3.0, "trade_rate": 12.0 },
   "funding": { "interval": 480, "base_rate": 0.0001 }
