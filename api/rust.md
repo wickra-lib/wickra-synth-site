@@ -4,14 +4,14 @@ The native crate. Generate a market from a `GenSpec` with `generate`, or drive a
 `Synth` handle with the JSON command protocol every other binding uses.
 
 ```bash
-cargo add wickra-synth
+cargo add wickra-synth-core
 ```
 
 ```rust
-use synth_core::{generate, GenSpec};
+use wickra_synth_core::{generate, GenSpec};
 
 let spec = GenSpec::from_json(SPEC).expect("valid spec");
-let out = generate(&spec);
+let out = generate(&spec).expect("generate");
 
 println!("{} candles from seed {}", out.candles.len(), spec.seed);
 ```

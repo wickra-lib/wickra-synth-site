@@ -4,12 +4,14 @@ title: Wickra Synth — deterministic synthetic market microstructure
 titleTemplate: false
 
 hero:
-  name: "Wickra Synth"
+  name: "Wickra Synth "
   text: "One seed. A whole market."
   tagline: "Deterministic synthetic market microstructure — OHLCV, order book, trades and funding from a single seed. A GenSpec is data, not code — byte-identical across ten languages."
   image:
     src: /wickra-mark.svg
     alt: Wickra Synth
+    width: 320
+    height: 320
   actions:
     - theme: brand
       text: View on GitHub
@@ -33,7 +35,7 @@ features:
     details: "The core emits OHLCV candles plus order-book snapshots, trades and funding samples — realistic synthetic microstructure for tests, training and demos, not just a price line."
   - icon: 🌐
     title: Ten languages, one stream
-    details: "The core is a JSON-over-C-ABI data API (Synth::command_json) in Rust, Python, Node.js, WASM, C, C++, C#, Go, Java and R. A developer in any language draws the same synthetic market."
+    details: "set_spec, then generate for the whole market or generate_stream for its events in order — the same Synth::command_json answers in all ten languages."
   - icon: 🔌
     title: Drops into the ecosystem
     details: "Output mirrors the JSON shapes of the rest of Wickra, so a generated stream feeds any of the 515 indicators of the Wickra core, a backtest, a screen or an RL environment unchanged."
@@ -46,7 +48,7 @@ features:
 const installTabs = [
   { label: 'Python', lang: 'bash', code: 'pip install wickra-synth' },
   { label: 'Node',   lang: 'bash', code: 'npm install wickra-synth' },
-  { label: 'Rust',   lang: 'bash', code: 'cargo add wickra-synth' },
+  { label: 'Rust',   lang: 'bash', code: 'cargo add wickra-synth-core' },
   { label: 'WASM',   lang: 'bash', code: 'npm install wickra-synth-wasm' },
   { label: 'C',      lang: 'bash', code: '# prebuilt header + library from GitHub releases:\n# github.com/wickra-lib/wickra-synth/releases' },
   { label: 'C#',     lang: 'bash', code: 'dotnet add package Wickra.Synth' },
@@ -110,7 +112,7 @@ microstructure block shapes the book, trades and funding.
   "start_price": 100.0,
   "regimes": [
     { "kind": "trend", "len": 300, "drift": 0.002, "vol": 0.01 },
-    { "kind": "chop",  "len": 200, "drift": 0.0,   "vol": 0.02 }
+    { "kind": "range", "len": 200, "drift": 0.0,   "vol": 0.02 }
   ],
   "microstructure": { "book_depth": 10, "spread_bps": 3.0, "trade_rate": 12.0 },
   "funding": { "interval": 480, "base_rate": 0.0001 }
@@ -126,8 +128,8 @@ WASM, plus a C ABI for C, C++, C#, Go, Java and R.
 
 ## Draw it from any language
 
-Construct a `Synth` from the JSON spec, then drive it with
-`command(json) -> json`. Every binding returns the same bytes for the same seed.
+Give a `Synth` its `GenSpec` and ask it to `generate`. The seed is part of the spec, so
+the spec alone is enough to get the same market back later.
 
 <InstallTabs :tabs="snippetTabs" />
 
@@ -138,5 +140,5 @@ mirrors the JSON shapes of [`wickra-core`](https://github.com/wickra-lib/wickra)
 so a synthetic stream drops straight into a backtest, a feature build or a live
 chart — the same numbers, from a reproducible seed.
 
-> Wickra Synth is a software library, not a trading system, and comes with no
-> warranty — use at your own risk.
+> No bar, order or trade Synth emits ever happened on an exchange.
+> The [Wickra disclaimer](https://wickra.org/about#disclaimer) applies.
